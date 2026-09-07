@@ -8,7 +8,7 @@ use std::{
     time::SystemTime,
 };
 
-use clap_clap::{
+use maolan_clap::{
     Error,
     ext::{
         Extensions,

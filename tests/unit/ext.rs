@@ -14,7 +14,7 @@ use std::{
     ptr::{null, null_mut},
 };
 
-use clap_clap::{
+use maolan_clap::{
     ext::{
         audio_ports::AudioPortInfo,
         note_ports::NotePortInfo,
@@ -97,7 +97,7 @@ where
 
         let mut wrapper = unsafe { ClapPlugin::new_unchecked(clap_plugin) };
         let plugin: &mut P = unsafe { wrapper.plugin() };
-        plugin.initialize(&config);
+        plugin.initialize(config);
 
         unsafe {
             Self {

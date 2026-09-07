@@ -3,7 +3,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
-use clap_clap::{
+use maolan_clap::{
     Error,
     events::{InputEvents, OutputEvents},
     ext::{
@@ -283,7 +283,7 @@ fn check_flush_active() {
 mod host {
     use std::pin::Pin;
 
-    use clap_clap::{
+    use maolan_clap::{
         host,
         host::Error::{Callback, ExtensionNotFound},
         id::ClapId,

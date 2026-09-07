@@ -132,11 +132,11 @@ impl Header {
     /// The caller must ensure that this `Header` has correct
     /// size and type to contain the header and the payload of event of the
     /// returned type: `note`.
-    pub const unsafe fn note_unchecked(&self) -> Note {
+    pub const unsafe fn note_unchecked(&self) -> Note<'_> {
         unsafe { Note::new_unchecked(self) }
     }
 
-    pub const fn note(&self) -> Result<Note, Error> {
+    pub const fn note(&self) -> Result<Note<'_>, Error> {
         if self.r#type() != CLAP_EVENT_NOTE_ON as u16
             && self.r#type() != CLAP_EVENT_NOTE_OFF as u16
             && self.r#type() != CLAP_EVENT_NOTE_CHOKE as u16
@@ -155,7 +155,7 @@ impl Header {
     impl_event_cast_methods!(
         note_expression,
         note_expression_unchecked,
-        NoteExpression,
+        NoteExpression<'_>,
         clap_event_note_expression,
         CLAP_EVENT_NOTE_EXPRESSION
     );
@@ -163,7 +163,7 @@ impl Header {
     impl_event_cast_methods!(
         param_value,
         param_value_unchecked,
-        ParamValue,
+        ParamValue<'_>,
         clap_event_param_value,
         CLAP_EVENT_PARAM_VALUE
     );
@@ -171,7 +171,7 @@ impl Header {
     impl_event_cast_methods!(
         param_mod,
         param_mod_unchecked,
-        ParamMod,
+        ParamMod<'_>,
         clap_event_param_mod,
         CLAP_EVENT_PARAM_MOD
     );
@@ -179,17 +179,23 @@ impl Header {
     impl_event_cast_methods!(
         transport,
         transport_unchecked,
-        Transport,
+        Transport<'_>,
         clap_event_transport,
         CLAP_EVENT_TRANSPORT
     );
 
-    impl_event_cast_methods!(midi, midi_unchecked, Midi, clap_event_midi, CLAP_EVENT_MIDI);
+    impl_event_cast_methods!(
+        midi,
+        midi_unchecked,
+        Midi<'_>,
+        clap_event_midi,
+        CLAP_EVENT_MIDI
+    );
 
     impl_event_cast_methods!(
         midi2,
         midi2_unchecked,
-        Midi2,
+        Midi2<'_>,
         clap_event_midi2,
         CLAP_EVENT_MIDI2
     );
@@ -735,7 +741,7 @@ impl_event_builder!(ParamModBuilder, ParamMod<'a>, param_mod_unchecked);
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::events::TransportFlags;
+/// # use maolan_clap::events::TransportFlags;
 /// assert_eq!(TransportFlags::HasTempo as u32, 0b1);
 /// assert!(TransportFlags::HasTempo.is_set(0b101));
 /// assert_eq!(TransportFlags::HasTempo.set(0b100), 0b101);
@@ -914,7 +920,7 @@ impl<'a> Midi<'a> {
     /// # Example
     ///
     /// ```rust
-    /// # use clap_clap::events::{Event, EventBuilder,Midi};
+    /// # use maolan_clap::events::{Event, EventBuilder,Midi};
     /// let midi = Midi::build().port_index(1).time(3);
     /// let event = midi.event();
     ///
@@ -928,7 +934,7 @@ impl<'a> Midi<'a> {
     /// # Example
     ///
     /// ```rust
-    /// # use clap_clap::events::{Event, EventBuilder,Midi};
+    /// # use maolan_clap::events::{Event, EventBuilder,Midi};
     /// let midi = Midi::build().port_index(1).data([1, 2, 3]);
     /// let event = midi.event();
     ///
@@ -1021,7 +1027,7 @@ impl<'a> Midi2<'a> {
     /// # Example
     ///
     /// ```rust
-    /// # use clap_clap::events::{Event, EventBuilder,Midi2};
+    /// # use maolan_clap::events::{Event, EventBuilder,Midi2};
     /// let midi = Midi2::build().port_index(1).time(3);
     /// let event = midi.event();
     ///
@@ -1035,7 +1041,7 @@ impl<'a> Midi2<'a> {
     /// # Example
     ///
     /// ```rust
-    /// # use clap_clap::events::{Event, EventBuilder,Midi2};
+    /// # use maolan_clap::events::{Event, EventBuilder,Midi2};
     /// let midi = Midi2::build().port_index(1).data([1, 2, 3, 4]);
     /// let event = midi.event();
     ///

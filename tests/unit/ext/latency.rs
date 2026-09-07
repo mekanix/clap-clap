@@ -1,7 +1,7 @@
 mod plugin_latency {
     use std::marker::PhantomData;
 
-    use clap_clap::{
+    use maolan_clap::{
         Error,
         ext::{Extensions, latency::Latency},
         plugin::Plugin,
@@ -120,7 +120,7 @@ mod plugin_latency {
 mod host_latency {
     use std::{error::Error, pin::Pin};
 
-    use clap_clap::{
+    use maolan_clap::{
         host,
         host::Error::{Callback, ExtensionNotFound},
     };

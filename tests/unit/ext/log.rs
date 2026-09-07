@@ -1,6 +1,6 @@
 use std::{ffi::CString, pin::Pin};
 
-use clap_clap::{
+use maolan_clap::{
     ext::log::Severity,
     host,
     host::Error::{Callback, ExtensionNotFound},

@@ -20,7 +20,7 @@ pub mod events {
     pub mod input_events {
         use std::ptr::{null, null_mut};
 
-        use clap_clap::ffi::{clap_event_header, clap_input_events};
+        use maolan_clap::ffi::{clap_event_header, clap_input_events};
 
         extern "C-unwind" fn size(_: *const clap_input_events) -> u32 {
             0
@@ -42,7 +42,7 @@ pub mod events {
     pub mod output_events {
         use std::ptr::null_mut;
 
-        use clap_clap::ffi::{clap_event_header, clap_output_events};
+        use maolan_clap::ffi::{clap_event_header, clap_output_events};
 
         extern "C-unwind" fn try_push(
             _: *const clap_output_events,
@@ -67,7 +67,7 @@ pub mod host {
         ptr::{null, null_mut},
     };
 
-    use clap_clap::ffi::{CLAP_VERSION, clap_host};
+    use maolan_clap::ffi::{CLAP_VERSION, clap_host};
 
     extern "C-unwind" fn get_extension(_: *const clap_host, _: *const c_char) -> *const c_void {
         null()
@@ -98,7 +98,7 @@ pub mod host {
 pub mod audio_buffer {
     use std::ptr::null_mut;
 
-    use clap_clap::ffi::clap_audio_buffer;
+    use maolan_clap::ffi::clap_audio_buffer;
 
     impl_shim!(ClapAudioBuffer, clap_audio_buffer);
 
@@ -114,7 +114,7 @@ pub mod audio_buffer {
 pub mod process {
     use std::ptr::{null, null_mut};
 
-    use clap_clap::ffi::clap_process;
+    use maolan_clap::ffi::clap_process;
 
     use crate::shims::{
         audio_buffer::SHIM_CLAP_AUDIO_BUFFER,
@@ -137,7 +137,7 @@ pub mod process {
 }
 
 pub mod plugin {
-    use clap_clap::{Error, plugin::Plugin, prelude::Extensions};
+    use maolan_clap::{Error, plugin::Plugin, prelude::Extensions};
 
     #[derive(Default, Copy, Clone)]
     pub struct ShimPlugin;

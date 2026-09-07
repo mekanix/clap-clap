@@ -1,7 +1,7 @@
 mod plugin_audio_ports {
     use std::marker::PhantomData;
 
-    use clap_clap::{
+    use maolan_clap::{
         Error,
         ext::{
             Extensions,
@@ -131,7 +131,7 @@ mod plugin_audio_ports {
 }
 
 mod static_ports {
-    use clap_clap::ext::audio_ports::{
+    use maolan_clap::ext::audio_ports::{
         AudioPortFlags, AudioPortType, AudioPorts, MonoPorts, StereoPorts,
     };
 
@@ -213,7 +213,7 @@ mod static_ports {
 mod host_audio_ports {
     use std::{error::Error, pin::Pin};
 
-    use clap_clap::{
+    use maolan_clap::{
         ext::audio_ports::RescanFlags,
         host,
         host::Error::{Callback, ExtensionNotFound},

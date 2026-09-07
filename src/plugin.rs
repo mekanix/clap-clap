@@ -341,9 +341,9 @@ mod ffi {
 
     use crate::{
         ffi::{
-            CLAP_EXT_AUDIO_PORTS, CLAP_EXT_LATENCY,
-            CLAP_EXT_NOTE_PORTS, CLAP_EXT_PARAMS, CLAP_EXT_RESOURCE_DIRECTORY, CLAP_EXT_STATE,
-            CLAP_EXT_TAIL, CLAP_PROCESS_ERROR, clap_plugin, clap_process, clap_process_status,
+            CLAP_EXT_AUDIO_PORTS, CLAP_EXT_LATENCY, CLAP_EXT_NOTE_PORTS, CLAP_EXT_PARAMS,
+            CLAP_EXT_RESOURCE_DIRECTORY, CLAP_EXT_STATE, CLAP_EXT_TAIL, CLAP_PROCESS_ERROR,
+            clap_plugin, clap_process, clap_process_status,
         },
         plugin::{AudioThread, ClapPlugin, Plugin, Runtime},
         process::Process,

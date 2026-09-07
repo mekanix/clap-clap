@@ -1,6 +1,6 @@
 use std::ffi::CStr;
 
-use clap_clap::factory::{
+use maolan_clap::factory::{
     Error::{IndexOutOfBounds, PluginIdNotFound},
     Factory, FactoryHost, FactoryPluginPrototype,
 };

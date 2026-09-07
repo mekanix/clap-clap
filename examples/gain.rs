@@ -6,7 +6,7 @@ use std::{
     },
 };
 
-use clap_clap::prelude as clap;
+use maolan_clap::prelude as clap;
 
 // A plugin must implement `Default` trait.  The plugin instance will be created
 // by the host with the call to `Gain::default()`.

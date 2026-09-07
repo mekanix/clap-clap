@@ -3,7 +3,7 @@ use std::{
     ptr::{null, null_mut},
 };
 
-use clap_clap::plugin::Plugin;
+use maolan_clap::plugin::Plugin;
 
 macro_rules! impl_dummy_plugin {
     ($plug:tt, $id:literal) => {
@@ -20,7 +20,7 @@ macro_rules! impl_dummy_plugin {
                 _: f64,
                 _: u32,
                 _: u32,
-            ) -> Result<Self::AudioThread, clap_clap::Error> {
+            ) -> Result<Self::AudioThread, maolan_clap::Error> {
                 Ok(())
             }
         }
@@ -31,9 +31,9 @@ macro_rules! impl_dummy_plugin {
 impl_dummy_plugin!(Dummy, "dummy");
 impl_dummy_plugin!(Dummier, "dummier");
 
-clap_clap::entry!(Dummy, Dummier);
+maolan_clap::entry!(Dummy, Dummier);
 use _clap_entry::clap_entry;
-use clap_clap::{
+use maolan_clap::{
     ext::Extensions,
     ffi::{CLAP_PLUGIN_FACTORY_ID, CLAP_VERSION, clap_host, clap_plugin_factory},
 };

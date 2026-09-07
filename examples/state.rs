@@ -7,7 +7,7 @@ use std::{
     },
 };
 
-use clap_clap::prelude as clap;
+use maolan_clap::prelude as clap;
 
 const NUM_PARAMS: usize = 3;
 const NUM_BYTES: usize = NUM_PARAMS * 8; // Parameters have type: f64.
@@ -111,8 +111,8 @@ impl clap::State<Example> for ExampleState {
         stream.read_exact(&mut buf)?;
 
         let buf: [u64; NUM_PARAMS] = unsafe { mem::transmute(buf) };
-        for i in 0..NUM_PARAMS {
-            plugin.state[i].store(buf[i], Ordering::Release);
+        for (i, value) in buf.iter().enumerate() {
+            plugin.state[i].store(*value, Ordering::Release);
         }
 
         Ok(())

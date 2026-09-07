@@ -1,7 +1,7 @@
 mod plugin_note_ports {
     use std::marker::PhantomData;
 
-    use clap_clap::{
+    use maolan_clap::{
         Error,
         ext::{
             Extensions,
@@ -126,7 +126,7 @@ mod plugin_note_ports {
 mod host_note_ports {
     use std::{error::Error, pin::Pin};
 
-    use clap_clap::{
+    use maolan_clap::{
         ext::note_ports::NoteDialect,
         host,
         host::Error::{Callback, ExtensionNotFound},

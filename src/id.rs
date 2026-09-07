@@ -10,7 +10,7 @@ use crate::ffi::{self, CLAP_INVALID_ID};
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::id::ClapId;
+/// # use maolan_clap::id::ClapId;
 /// let id = ClapId::from(3);
 ///
 /// assert!(id.is_valid());

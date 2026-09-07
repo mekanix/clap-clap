@@ -4,7 +4,7 @@ mod plugin_state {
         sync::{Arc, Mutex},
     };
 
-    use clap_clap::{
+    use maolan_clap::{
         Error,
         ext::{Extensions, state::State},
         plugin::Plugin,
@@ -80,9 +80,9 @@ mod plugin_state {
             while i < n {
                 let written = stream
                     .write(&state[i..n])
-                    .map_err(|_| clap_clap::ext::state::Error::Write)?;
+                    .map_err(|_| maolan_clap::ext::state::Error::Write)?;
                 if written == 0 {
-                    return Err(clap_clap::ext::state::Error::Eof.into());
+                    return Err(maolan_clap::ext::state::Error::Eof.into());
                 }
 
                 i += written;
@@ -99,9 +99,9 @@ mod plugin_state {
             while i < n {
                 let written = stream
                     .read(&mut state[i..n])
-                    .map_err(|_| clap_clap::ext::state::Error::Read)?;
+                    .map_err(|_| maolan_clap::ext::state::Error::Read)?;
                 if written == 0 {
-                    return Err(clap_clap::ext::state::Error::Eof.into());
+                    return Err(maolan_clap::ext::state::Error::Eof.into());
                 }
 
                 i += written;
@@ -459,7 +459,7 @@ mod plugin_state {
 mod host_state {
     use std::{error::Error, pin::Pin};
 
-    use clap_clap::{
+    use maolan_clap::{
         host,
         host::Error::{Callback, ExtensionNotFound},
     };

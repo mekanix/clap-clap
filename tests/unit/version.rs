@@ -1,4 +1,4 @@
-use clap_clap::version::CLAP_VERSION;
+use maolan_clap::version::CLAP_VERSION;
 
 // This is a copy of a test from clap/version.h
 #[test]

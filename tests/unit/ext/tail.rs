@@ -1,5 +1,5 @@
 mod plugin_tail {
-    use clap_clap::{
+    use maolan_clap::{
         Error,
         ext::{Extensions, tail::Tail},
         plugin::Plugin,
@@ -120,7 +120,7 @@ mod plugin_tail {
 mod host_tail {
     use std::{error::Error, pin::Pin};
 
-    use clap_clap::{
+    use maolan_clap::{
         host,
         host::Error::{Callback, ExtensionNotFound},
     };

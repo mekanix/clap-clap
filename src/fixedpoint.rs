@@ -5,7 +5,7 @@
 //! # Example
 //!
 //! ```rust
-//! # use clap_clap::fixedpoint::BeatTime;
+//! # use maolan_clap::fixedpoint::BeatTime;
 //! let x = 1.330f64;
 //! let beats = BeatTime::from(x);
 //!
@@ -16,7 +16,7 @@
 //! `2^31`:
 //!
 //! ```rust
-//! # use clap_clap::fixedpoint::{BeatTime, SecTime};
+//! # use maolan_clap::fixedpoint::{BeatTime, SecTime};
 //! assert_eq!(BeatTime::FACTOR, 1i64 << 31);
 //! assert_eq!(SecTime::FACTOR, 1i64 << 31);
 //! ```
@@ -25,7 +25,7 @@
 //! is not going to exceed `2^(-31) ~ 0.0000000004656613`.
 //!
 //! ```rust
-//! # use clap_clap::fixedpoint::SecTime;
+//! # use maolan_clap::fixedpoint::SecTime;
 //! let x = 17.932f64;
 //! let y = f64::from(SecTime::from(x));
 //!
@@ -42,7 +42,7 @@
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::fixedpoint::BeatTime;
+/// # use maolan_clap::fixedpoint::BeatTime;
 /// let beats = BeatTime::from(8.23);
 ///
 /// assert!(beats > BeatTime::from(1.034));
@@ -64,7 +64,7 @@ impl BeatTime {
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::fixedpoint::SecTime;
+/// # use maolan_clap::fixedpoint::SecTime;
 /// let secs = SecTime::from(11.03);
 ///
 /// assert!(secs < SecTime::from(99.7));

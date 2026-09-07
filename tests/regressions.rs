@@ -1,4 +1,4 @@
-use clap_clap::factory::{Factory, FactoryPluginPrototype};
+use maolan_clap::factory::{Factory, FactoryPluginPrototype};
 
 use crate::shims::plugin::ShimPlugin;
 

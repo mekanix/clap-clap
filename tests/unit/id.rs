@@ -1,4 +1,4 @@
-use clap_clap::{ffi, id::ClapId};
+use maolan_clap::{ffi, id::ClapId};
 
 #[test]
 fn clap_sys_invalid_id_more_than_u16max() {

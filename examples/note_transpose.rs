@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use clap_clap::prelude as clap;
+use maolan_clap::prelude as clap;
 
 #[derive(Default)]
 struct Transpose;

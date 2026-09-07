@@ -1,4 +1,4 @@
-use clap_clap::string_sizes::{CLAP_NAME_SIZE, CLAP_PATH_SIZE};
+use maolan_clap::string_sizes::{CLAP_NAME_SIZE, CLAP_PATH_SIZE};
 
 #[test]
 fn name_size() {

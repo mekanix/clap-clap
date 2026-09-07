@@ -1,6 +1,6 @@
 use std::ptr::{NonNull, null};
 
-use clap_clap::{
+use maolan_clap::{
     ffi::{
         CLAP_EVENT_TRANSPORT, clap_audio_buffer, clap_event_header, clap_event_transport,
         clap_process,

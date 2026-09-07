@@ -28,11 +28,7 @@
 
 use std::fmt::{Display, Formatter};
 
-use crate::{
-    ffi::clap_host_resource_directory,
-    host::Host,
-    plugin::Plugin,
-};
+use crate::{ffi::clap_host_resource_directory, host::Host, plugin::Plugin};
 
 /// Plugin-side resource-directory extension.
 ///

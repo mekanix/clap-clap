@@ -22,7 +22,7 @@
 ///     ...
 /// }
 ///
-/// clap_clap::entry!(MyPlugin, MyPluginToo);
+/// maolan_clap::entry!(MyPlugin, MyPluginToo);
 /// ```
 ///
 /// The crate that invokes the macro should be a dynamic library with C ABI.

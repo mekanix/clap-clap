@@ -4,9 +4,9 @@ macro_rules! plugin_feature_from_cstr {
             #[allow(non_snake_case)]
             #[test]
             fn $feature() {
-                use clap_clap::plugin_features::$feature;
+                use maolan_clap::plugin_features::$feature;
 
-                let feat = clap_clap::ffi::$clap_feature.to_str().unwrap();
+                let feat = maolan_clap::ffi::$clap_feature.to_str().unwrap();
                 assert_eq!($feature, feat);
             }
         )*

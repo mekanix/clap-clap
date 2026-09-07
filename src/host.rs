@@ -10,8 +10,8 @@ use crate::{
         tail::HostTail,
     },
     ffi::{
-        CLAP_EXT_AUDIO_PORTS, CLAP_EXT_LATENCY, CLAP_EXT_LOG, CLAP_EXT_NOTE_PORTS,
-        CLAP_EXT_PARAMS, CLAP_EXT_RESOURCE_DIRECTORY, CLAP_EXT_STATE, CLAP_EXT_TAIL, clap_host,
+        CLAP_EXT_AUDIO_PORTS, CLAP_EXT_LATENCY, CLAP_EXT_LOG, CLAP_EXT_NOTE_PORTS, CLAP_EXT_PARAMS,
+        CLAP_EXT_RESOURCE_DIRECTORY, CLAP_EXT_STATE, CLAP_EXT_TAIL, clap_host,
         clap_host_audio_ports, clap_host_latency, clap_host_log, clap_host_note_ports,
         clap_host_params, clap_host_resource_directory, clap_host_state, clap_host_tail,
     },
@@ -60,7 +60,7 @@ impl Host {
         self.clap_host().clap_version
     }
 
-    pub const fn get_extension(&self) -> HostExtensions {
+    pub const fn get_extension(&self) -> HostExtensions<'_> {
         // SAFETY: By construction, the function pointer to `get_extension()` is valid.
         unsafe { HostExtensions::new_unchecked(self) }
     }
@@ -278,9 +278,11 @@ impl<'a> HostExtensions<'a> {
 
         // SAFETY: We just checked if the pointer to clap_host_resource_directory, and all its
         // methods are non-null.
-        Ok(unsafe {
-            HostResourceDirectory::new_unchecked(self.host, clap_host_resource_directory)
-        })
+        Ok(
+            unsafe {
+                HostResourceDirectory::new_unchecked(self.host, clap_host_resource_directory)
+            },
+        )
     }
 }
 

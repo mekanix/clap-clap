@@ -154,14 +154,14 @@ impl Process {
         unsafe { self.audio_outputs_unchecked(n) }
     }
 
-    pub const fn in_events(&self) -> InputEvents {
+    pub const fn in_events(&self) -> InputEvents<'_> {
         // SAFETY: By construction, the pointer is non-null.
         let in_events = unsafe { &*self.clap_process().in_events };
         // SAFETY: By construction, the pointers to `in_events` methods are Some.
         unsafe { InputEvents::new_unchecked(in_events) }
     }
 
-    pub fn out_events(&self) -> OutputEvents {
+    pub fn out_events(&self) -> OutputEvents<'_> {
         // SAFETY: By construction, the pointer is non-null.
         let out_events = unsafe { &*self.clap_process().out_events };
         // SAFETY: By construction, the pointer to `out_events` method is Some.

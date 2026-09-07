@@ -1,6 +1,6 @@
 use std::ffi::CStr;
 
-use clap_clap::{
+use maolan_clap::{
     ext::Extensions,
     plugin::{Plugin, PluginDescriptor},
 };
@@ -24,7 +24,12 @@ impl Plugin for Plug {
         "fx stereo distor..0[".split_whitespace()
     }
 
-    fn activate(&mut self, _: f64, _: u32, _: u32) -> Result<Self::AudioThread, clap_clap::Error> {
+    fn activate(
+        &mut self,
+        _: f64,
+        _: u32,
+        _: u32,
+    ) -> Result<Self::AudioThread, maolan_clap::Error> {
         Ok(())
     }
 }

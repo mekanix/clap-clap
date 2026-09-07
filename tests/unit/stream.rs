@@ -1,7 +1,7 @@
 mod istream {
     use std::{ffi::c_void, io::Read, marker::PhantomPinned, pin::Pin, ptr::null_mut};
 
-    use clap_clap::{ffi::clap_istream, stream::IStream};
+    use maolan_clap::{ffi::clap_istream, stream::IStream};
 
     trait Test {
         fn test(self, bed: Pin<&mut TestBed>);
@@ -169,7 +169,7 @@ mod istream {
 mod ostream {
     use std::{ffi::c_void, io::Write, marker::PhantomPinned, pin::Pin, ptr::null_mut};
 
-    use clap_clap::{ffi::clap_ostream, stream::OStream};
+    use maolan_clap::{ffi::clap_ostream, stream::OStream};
 
     trait Test {
         fn test(self, bed: Pin<&mut TestBed>);

@@ -11,7 +11,7 @@ use crate::ffi::clap_timestamp;
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::timestamp::TimeStamp;
+/// # use maolan_clap::timestamp::TimeStamp;
 /// assert_ne!(TimeStamp::from(1), TimeStamp::Unknown);
 /// assert!(TimeStamp::from(2) > TimeStamp::from(1));
 /// ```
@@ -28,8 +28,8 @@ pub enum TimeStamp {
     /// # Example
     ///
     /// ```rust
-    /// # use clap_clap::timestamp::TimeStamp;
-    /// use clap_clap::ffi::CLAP_TIMESTAMP_UNKNOWN;
+    /// # use maolan_clap::timestamp::TimeStamp;
+    /// use maolan_clap::ffi::CLAP_TIMESTAMP_UNKNOWN;
     ///
     /// assert_eq!(TimeStamp::from(CLAP_TIMESTAMP_UNKNOWN), TimeStamp::Unknown);
     /// ```

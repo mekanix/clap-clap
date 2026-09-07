@@ -1,5 +1,5 @@
 //! This file is here to demonstrate how to wire a CLAP plugin using
-//! [`clap_clap`] library. You can use it as a starting point.
+//! [`maolan_clap`] library. You can use it as a starting point.
 //!
 //! This is an example of a simple audio processor that declares two stereo
 //! ports, one in and one out, and simply swaps the left/right audio channels.
@@ -14,12 +14,12 @@
 //! crate-type = ["cdylib"]
 //! ```
 //!
-//! [`clap_clap`]: https://github.com/mira-merkell/clap-clap
+//! [`maolan_clap`]: https://github.com/mira-merkell/clap-clap
 //! [plugin template]: https://github.com/free-audio/clap/blob/main/src/plugin-template.c
 
 use std::sync::Arc;
 
-use clap_clap::prelude as clap;
+use maolan_clap::prelude as clap;
 
 // A plugin must implement `Default` trait.  The plugin instance will be created
 // by the host with the call to `MyPlug::default()`.

@@ -24,7 +24,7 @@ where
 /// # Example
 ///
 /// ```rust
-/// # use clap_clap::ext::audio_ports::RescanFlags;
+/// # use maolan_clap::ext::audio_ports::RescanFlags;
 /// assert_eq!(RescanFlags::Names as u32, 0b1);
 /// assert!(RescanFlags::Names.is_set(0b101));
 /// assert_eq!(RescanFlags::Names.set(0b100), 0b101);

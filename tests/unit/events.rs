@@ -1,4 +1,4 @@
-use clap_clap::{
+use maolan_clap::{
     events::Header,
     ffi::{CLAP_EVENT_MIDI, clap_event_header, clap_event_midi},
 };
@@ -9,8 +9,8 @@ mod cast_event_ids {
             #[allow(non_snake_case)]
             #[test]
             fn $name() {
-                assert!((clap_clap::ffi::$name as u64) < u16::MAX as u64);
-                let _ = u16::try_from( clap_clap::ffi::$name ).unwrap();
+                assert!((maolan_clap::ffi::$name as u64) < u16::MAX as u64);
+                let _ = u16::try_from( maolan_clap::ffi::$name ).unwrap();
             }
         )*};
     }
@@ -54,7 +54,7 @@ fn cast_header() {
 }
 
 mod note {
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, Note, NoteKind},
         ffi::{
@@ -183,7 +183,7 @@ mod note {
 }
 
 mod note_expression {
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, NoteExpression, NoteExpressionId},
         ffi::{
@@ -327,7 +327,7 @@ mod note_expression {
 mod param_value {
     use std::ptr::null_mut;
 
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, ParamValue},
         ffi::{
@@ -445,7 +445,7 @@ mod param_value {
 mod param_mod {
     use std::ptr::null_mut;
 
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, ParamMod},
         ffi::{
@@ -560,7 +560,7 @@ mod param_mod {
 }
 
 mod transport {
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, Transport},
         ffi::{
@@ -698,7 +698,7 @@ mod transport {
 }
 
 mod midi {
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, Midi},
         ffi::{CLAP_EVENT_MIDI, CLAP_EVENT_NOTE_CHOKE, clap_event_header, clap_event_midi},
@@ -795,7 +795,7 @@ mod midi {
 }
 
 mod midi2 {
-    use clap_clap::{
+    use maolan_clap::{
         events,
         events::{EventBuilder, Header, Midi2},
         ffi::{CLAP_EVENT_MIDI2, CLAP_EVENT_NOTE_CHOKE, clap_event_header, clap_event_midi2},
@@ -898,7 +898,7 @@ pub mod input_events {
         ptr::{NonNull, null, null_mut},
     };
 
-    use clap_clap::{
+    use maolan_clap::{
         events::{
             Event, EventBuilder, InputEvents, Midi, Midi2, Midi2Builder, MidiBuilder, ParamMod,
             ParamModBuilder, ParamValue, ParamValueBuilder, Transport, TransportBuilder,
@@ -1185,7 +1185,7 @@ mod output_events {
         ptr::{NonNull, null, null_mut},
     };
 
-    use clap_clap::{
+    use maolan_clap::{
         events::{
             EventBuilder, Header, Midi, Midi2, OutputEvents, ParamMod, ParamValue, Transport,
         },

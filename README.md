@@ -1,12 +1,8 @@
 # clap-clap
 
-[![CI](https://github.com/mira-merkell/clap-clap/actions/workflows/CI.yml/badge.svg)](https://github.com/mira-merkell/clap-clap/actions/workflows/CI.yml)
-
-A [CLAP] plugin runtime.  Documentation is available at [docs.rs][documentation].
+A [CLAP] plugin runtime.
 
 [CLAP]: https://cleveraudio.org
-
-[documentation]: https://docs.rs/clap-clap/latest/clap_clap/
 
 ## Goals
 
@@ -39,7 +35,7 @@ To compile the sources, install Rust `1.85.0` or later (for the Rust 2024
 edition) and clone the repository:
 
 ```bash
-git clone https://github.com/mira-merkell/clap-clap
+git clone https://github.com/maolan/clap
 ```
 
 Build the example plugin with:
@@ -92,10 +88,6 @@ This will also build a plugin factory that a CLAP host can use to crate
 instances of your plugins. The bundle will be a one compiled artefact that you
 can install as a `*.clap` file.
 
-[`clap_clap::entry!`]: https://docs.rs/clap-clap/latest/clap_clap/macro.entry.html
-
-[`Plugin`]: https://docs.rs/clap-clap/latest/clap_clap/plugin/trait.Plugin.html
-
 ## Credits and License
 
 Copyright (c) 2025 ⧉⧉⧉
@@ -103,7 +95,7 @@ Copyright (c) 2025 ⧉⧉⧉
 This software is distributed under the MIT License. See [LICENSE](./LICENSE)
 for more information.
 
-Online repository available at: https://github.com/mira-merkell/clap-clap
+Online repository available at: https://github.com/maolan/clap
 
 ### Maintainers
 
@@ -112,4 +104,4 @@ Online repository available at: https://github.com/mira-merkell/clap-clap
 
 Report bugs or submit patches via [GitHub Issues].
 
-[GitHub Issues]: https://github.com/mira-merkell/clap-clap/issues
+[GitHub Issues]: https://github.com/maolan/clap/issues
